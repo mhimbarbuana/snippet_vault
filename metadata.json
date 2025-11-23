@@ -1,0 +1,5 @@
+{
+  "name": "SnippetVault",
+  "description": "A centralized, AI-powered code snippet manager for developers. Store, organize, and optimize your code library with Google Gemini.",
+  "requestFramePermissions": []
+}
