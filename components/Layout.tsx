@@ -40,14 +40,21 @@ export const Layout: React.FC = () => {
           </NavLink>
         </nav>
 
-        <div className="p-4 border-t border-slate-700/50">
-          <button className="flex items-center gap-3 px-4 py-3 w-full text-slate-400 hover:text-slate-100 transition-colors">
+        <div className="p-4 border-t border-slate-700/50 space-y-2">
+           <NavLink 
+            to="/settings" 
+            className={({ isActive }) => 
+              `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 w-full ${
+                isActive ? 'bg-indigo-500/10 text-indigo-400 font-medium border border-indigo-500/20' : 'hover:bg-slate-800/50 hover:text-slate-100 text-slate-400'
+              }`
+            }
+          >
             <Settings size={18} />
             Settings
-          </button>
-          <div className="flex items-center gap-3 px-4 py-3 w-full text-xs text-slate-500">
+          </NavLink>
+          <div className="flex items-center gap-3 px-4 py-2 w-full text-xs text-slate-500">
             <Github size={14} />
-            v1.0.0
+            v1.1.0
           </div>
         </div>
       </aside>

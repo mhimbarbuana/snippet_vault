@@ -1,15 +1,15 @@
 import { GoogleGenAI } from "@google/genai";
 import { ProgrammingLanguage } from "../types";
 
-const API_KEY = process.env.API_KEY || '';
-
 // Initialize the client strictly as per instructions
 // Using the recommended pattern: new GoogleGenAI({ apiKey: ... })
 const getAIClient = () => {
-  if (!API_KEY) {
+  // Read process.env.API_KEY dynamically to support key switching via window.aistudio
+  const apiKey = process.env.API_KEY;
+  if (!apiKey) {
     throw new Error("API Key is missing. Please set process.env.API_KEY.");
   }
-  return new GoogleGenAI({ apiKey: API_KEY });
+  return new GoogleGenAI({ apiKey });
 };
 
 const cleanCodeResponse = (text: string): string => {

@@ -4,6 +4,7 @@ import { Save, ArrowLeft, Sparkles, Plus, X, Code2 } from 'lucide-react';
 import Editor from 'react-simple-code-editor';
 import { Snippet, ProgrammingLanguage, AIRequestType } from '../types';
 import { AIAssistantModal } from './AIAssistantModal';
+import { getSettings } from '../services/settingsService';
 
 interface Props {
   snippets?: Snippet[];
@@ -17,7 +18,10 @@ export const SnippetForm: React.FC<Props> = ({ snippets, onSave }) => {
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [language, setLanguage] = useState<string>(ProgrammingLanguage.JavaScript);
+  // Use default language from settings for new snippets
+  const [language, setLanguage] = useState<string>(() => {
+    return isEditMode ? ProgrammingLanguage.JavaScript : getSettings().defaultLanguage;
+  });
   const [code, setCode] = useState('');
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState('');

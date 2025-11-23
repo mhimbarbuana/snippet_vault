@@ -1,19 +1,18 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Star, Code, Calendar, Tag, ArrowUpDown } from 'lucide-react';
-import { Snippet } from '../types';
+import { Snippet, SortOption } from '../types';
+import { getSettings } from '../services/settingsService';
 
 interface Props {
   snippets: Snippet[];
   onToggleFavorite: (id: string) => void;
 }
 
-type SortOption = 'created-desc' | 'created-asc' | 'updated-desc' | 'updated-asc' | 'title-asc' | 'title-desc';
-
 export const SnippetList: React.FC<Props> = ({ snippets, onToggleFavorite }) => {
   const [search, setSearch] = useState('');
   const [filterLang, setFilterLang] = useState('all');
-  const [sortOrder, setSortOrder] = useState<SortOption>('created-desc');
+  const [sortOrder, setSortOrder] = useState<SortOption>(() => getSettings().defaultSortOrder);
 
   const filteredSnippets = useMemo(() => {
     const filtered = snippets.filter(s => {

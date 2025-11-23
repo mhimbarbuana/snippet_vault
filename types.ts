@@ -50,6 +50,22 @@ export interface AIResponse {
 
 export type AIRequestType = 'explain' | 'generate' | 'refactor' | 'translate' | 'document';
 
+export type SortOption = 'created-desc' | 'created-asc' | 'updated-desc' | 'updated-asc' | 'title-asc' | 'title-desc';
+
+export interface UserSettings {
+  defaultLanguage: string;
+  defaultSortOrder: SortOption;
+}
+
 declare global {
   var hljs: any;
+  
+  interface AIStudio {
+    openSelectKey: () => Promise<void>;
+    hasSelectedApiKey: () => Promise<boolean>;
+  }
+
+  interface Window {
+    aistudio?: AIStudio;
+  }
 }

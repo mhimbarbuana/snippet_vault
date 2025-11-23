@@ -4,6 +4,7 @@ import { Layout } from './components/Layout';
 import { SnippetList } from './components/SnippetList';
 import { SnippetForm } from './components/SnippetForm';
 import { SnippetDetail } from './components/SnippetDetail';
+import { Settings } from './components/Settings';
 import { Snippet } from './types';
 import { getSnippets, saveSnippet, deleteSnippet, toggleFavorite } from './services/snippetService';
 
@@ -61,6 +62,10 @@ const AppContent: React.FC = () => {
         <Route 
           path="snippets/:id/edit" 
           element={<SnippetForm onSave={handleSave} snippets={snippets} />} 
+        />
+        <Route 
+          path="settings" 
+          element={<Settings />} 
         />
       </Route>
     </Routes>
